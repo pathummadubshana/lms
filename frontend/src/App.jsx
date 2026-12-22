@@ -9,9 +9,10 @@ import AssignmentPage from "./pages/AssignmentPage";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen w-full bg-slate-50">
       <Navbar />
-      <main className="max-w-4xl mx-auto p-6">
+      {/* max-w ain kala: page eka full width */}
+      <main className="w-full px-4 py-6 sm:px-8 lg:px-12">
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />

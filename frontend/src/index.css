@@ -1,5 +1,36 @@
 @import "tailwindcss";
+@import "tailwindcss";
 
+/* Full page layout (Vite default #root / h1 / h2 styles ain kala) */
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@theme {
+  --animate-float: float 8s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-24px);
+    }
+  }
+}
 
 
 :root {
@@ -33,19 +64,9 @@
     font-size: 16px;
   }
 }
-@theme {
-  --animate-float: float 8s ease-in-out infinite;
 
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-24px);
-    }
-  }
-}
+
+
 
 @media (prefers-color-scheme: dark) {
   :root {

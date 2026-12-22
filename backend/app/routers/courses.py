@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from app.core.database import courses, users
 from app.core.security import get_current_user, require_role
-from app.core.utils import oid, ser
+from app.core.utils import delete_course_cascade, oid, ser
 
 router = APIRouter(prefix="/courses", tags=["courses"])
 
@@ -81,6 +81,26 @@ async def join_course(data: JoinIn, user=Depends(require_role("student"))):
 @router.get("/{course_id}")
 async def get_course(course_id: str, user=Depends(get_current_user)):
     return ser(await get_course_for_user(course_id, user))
+
+
+@router.put("/{course_id}")
+async def update_course(
+    course_id: str, data: CourseIn, user=Depends(require_role("teacher", "admin"))
+):
+    await get_course_for_user(course_id, user)
+    await courses.update_one(
+        {"_id": oid(course_id)},
+        {"$set": {"title": data.title, "description": data.description}},
+    )
+    return ser(await courses.find_one({"_id": oid(course_id)}))
+
+
+@router.delete("/{course_id}")
+async def delete_course(course_id: str, user=Depends(require_role("teacher", "admin"))):
+    await get_course_for_user(course_id, user)
+    await delete_course_cascade(course_id)      # lessons, assignments, submissions, files
+    await courses.delete_one({"_id": oid(course_id)})
+    return {"message": "Course deleted"}
 
 
 @router.get("/{course_id}/students")
